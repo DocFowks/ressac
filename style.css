@@ -147,7 +147,7 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .stars{display:flex;gap:.2em}.stars i{width:.75em;height:1.3em;border:.14em solid var(--ink);border-radius:.15em;background:rgba(255,255,255,.35)}.stars i.on{background:var(--coral);animation:stamp .36s var(--spring) backwards;animation-delay:calc(var(--i)*45ms)}
 @keyframes stamp{from{scale:1.9;opacity:0}}
 .zone{display:flex;justify-content:center;align-items:center;gap:1.05em;min-height:9.6em;padding:1em .6em}
-.shelf{font-size:1.16em;position:relative;margin:.5em 1.2em 0;border-radius:.6em;border:.2em solid transparent}.shelf.iced{background:rgba(200,238,248,.65);border-color:#e9fbff}
+.shelf{font-size:1.16em;position:relative;margin:.5em 1.2em 0;border-radius:.6em;border:.2em solid transparent}.shelf.iced{background:rgba(186,228,242,.6);border-color:#f2fdff}
 .sellhint{position:absolute;inset:0;display:grid;place-items:center;font:400 1.6em var(--display);background:rgba(238,176,44,.86);border-radius:.4em;pointer-events:none;animation:look .16s var(--out);transition:background-color .16s,font-size .22s var(--spring)}.overshop .sellhint{background:rgba(238,176,44,.97);font-size:1.95em}
 .board{align-self:center;font-size:1.26em;min-height:10.5em;margin:0 1em;border-radius:.6em;border:.2em dashed transparent;transition:background-color .16s,border-color .16s}
 .placing .board{border-color:var(--ink);background:rgba(255,255,255,.18)}.placing.overboard .board{background:rgba(255,255,255,.42)}.hand{border-radius:.6em;outline:.2em dashed transparent;transition:background-color .16s,outline-color .16s}.buying .hand{outline-color:var(--ink);background:rgba(255,255,255,.14)}.buying.overhand .hand,.buying.overboard .hand{background:rgba(255,255,255,.42)}
@@ -210,9 +210,22 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .acting{animation:acting .42s var(--out)}@keyframes acting{30%{scale:1.14;filter:brightness(1.25);box-shadow:0 0 0 .3em var(--brass),0 .5em 0 rgba(12,42,49,.6)}}
 .forged{animation:forged .7s var(--out)}@keyframes forged{0%{scale:.2;filter:brightness(2.4)}45%{scale:1.22;filter:brightness(1.5)}70%{scale:.96}}
 .shelf.raised{animation:raised .6s var(--out)}@keyframes raised{30%{background-color:rgba(255,211,92,.55);border-color:var(--brass)}}
-.shelf.iced .piece{animation:frost .4s var(--out)}@keyframes frost{0%{filter:brightness(1.9) saturate(.2)}40%{translate:.16em 0}60%{translate:-.12em 0}}
+/* Gel : givre taillé sur chaque carte, glaçons sous l'étal */
+.ice{display:none;position:absolute;inset:1.15em .15em 2.75em;border-radius:2.4em 2.4em .2em .2em;overflow:hidden;pointer-events:none;z-index:3}.ice svg{width:100%;height:100%;display:block}
+.pane{fill:#cdeef8;opacity:.3}.rime{fill:#f4fdff;stroke:#2d6f86;stroke-width:1.5;vector-effect:non-scaling-stroke}.glint{fill:none;stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.7}
+.iced .ice{display:block}.iced .rime{transform-origin:50% 50%;animation:rime .5s var(--out) backwards}@keyframes rime{from{transform:scale(1.7);opacity:0}}
+.iced :is(.pane,.glint){animation:glaze .5s .2s backwards}@keyframes glaze{from{opacity:0}}
+.iced .piece:nth-child(2) .rime{animation-delay:55ms}.iced .piece:nth-child(3) .rime{animation-delay:110ms}.iced .piece:nth-child(4) .rime{animation-delay:165ms}.iced .piece:nth-child(n+5) .rime{animation-delay:220ms}
+.shelf.iced::after{content:"";position:absolute;left:.5em;right:.5em;top:100%;height:1.5em;pointer-events:none;background:conic-gradient(from -13deg at 50% 100%,#f4fdff 26deg,transparent 0) 0 0/1.5em 100% repeat-x,conic-gradient(from -15deg at 50% 100%,#bfe6f2 30deg,transparent 0) .7em 0/2.3em 62% repeat-x;transform-origin:50% 0;animation:icicle .5s .12s var(--out) backwards}@keyframes icicle{from{transform:scaleY(0)}}
+.flakes i{position:absolute;left:var(--x);top:2.5em;color:#fff;font-size:calc(1.3em*var(--s));line-height:0;filter:drop-shadow(0 0 .08em #2d6f86);animation:flake .75s var(--d) var(--out) backwards}@keyframes flake{from{transform:translateY(2em) rotate(0);opacity:0}35%{opacity:1}to{transform:translateY(-5em) rotate(var(--r));opacity:0}}
+.shards i{position:absolute;left:var(--x);top:-2em;width:calc(1.5em*var(--s));height:calc(1.8em*var(--s));background:#f4fdff;clip-path:polygon(50% 0,100% 60%,35% 100%,0 35%);animation:shard .7s var(--d) cubic-bezier(.4,0,.9,.6) both}@keyframes shard{from{transform:rotate(0)}to{transform:translateY(8em) rotate(var(--r));opacity:0}}
+.reduced :is(.rime,.pane,.glint),.reduced .shelf.iced::after{animation:none!important}
+.actor.read .token{outline:.25em solid #fff;outline-offset:.2em}@media(hover:hover){.actor:hover .token{filter:brightness(1.08)}}
+.paused{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--ink);color:var(--salt);font-weight:800;padding:.5em 1em;border-radius:.4em;z-index:8;pointer-events:none}
+.whocard{position:absolute;left:1em;z-index:12;animation:look .16s var(--out);font-size:.82em}.foe .whocard{top:5.4em}.mine .whocard{bottom:5.4em}
+.outmsg .row{display:flex;gap:.8em;flex-wrap:wrap;justify-content:center}.lull{margin:auto}
 .dusk{position:absolute;left:50%;top:22%;translate:-50% -50%;background:var(--ink);color:var(--salt);font:400 1.5em/1 var(--display);padding:.5em 1em;border-radius:.4em;animation:look .2s var(--out)}
-.who{display:flex;align-items:center;gap:.5em}.who b{font-weight:400}.who .avatar{width:3.6em;height:3.6em;font-size:.8em}.who .avatar:empty{display:none}
+.who{display:flex;align-items:center;gap:.5em;cursor:pointer;text-align:left;z-index:7}.who b{font-weight:400}.who .avatar{width:3.6em;height:3.6em;font-size:.8em}.who .avatar:empty{display:none}
 .reduced .msg{animation:none!important}
 
 /* La carte détaillée déborde de sa boîte (attaque, vie, ombre) : rien ne la rogne, c'est le glossaire qui défile */
@@ -223,7 +236,7 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 /* Combat */
 .fight{flex:1;display:grid;grid-template-rows:1fr 1fr;position:relative;font-size:1.22em}
 .fight .row{display:flex;justify-content:center;align-items:center;gap:1em;flex-wrap:nowrap;position:relative}.who{position:absolute;left:1em;font:400 1em var(--display)}.foe .who{top:.8em}.mine .who{bottom:.8em}
-.actor{position:relative;transition:translate .2s}.actor.enter{animation:enter .3s backwards}.actor.lunge{animation:lunge .44s;z-index:5}.actor.hurt{animation:hurt .28s}.actor.dying{animation:dying .24s forwards}.actor.trigger .token{animation:flash .3s}
+.actor{position:relative;cursor:pointer;transition:translate .2s}.actor.enter{animation:enter .3s backwards}.actor.lunge{animation:lunge .44s;z-index:5}.actor.hurt{animation:hurt .28s}.actor.dying{animation:dying .24s forwards}.actor.trigger .token{animation:flash .3s}
 @keyframes enter{from{opacity:0;translate:0 1.6em}}@keyframes lunge{0%{transform:none}43%{transform:translate(var(--dx),var(--dy)) scale(1.08)}100%{transform:none}}@keyframes hurt{25%{translate:-.35em 0;rotate:-3deg}60%{translate:.3em 0;rotate:2deg}}@keyframes dying{to{opacity:0;scale:.7;rotate:14deg}}@keyframes flash{50%{filter:brightness(1.5)}}
 .pop{position:absolute;left:50%;top:24%;translate:-50%;font:400 2em/1 var(--display);color:#fff;-webkit-text-stroke:.24em #8f1f12;paint-order:stroke;animation:rise .7s forwards;pointer-events:none;z-index:6}@keyframes rise{0%{scale:.5}20%{scale:1.2}70%{opacity:1}100%{opacity:0;translate:-50% -1em}}
 .verdict{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--ink);color:var(--salt);padding:.8em 1.8em;border-radius:.5em;text-align:center;z-index:10;animation:pop .25s}.verdict b{display:block;font:400 2em var(--display)}.verdict.won b{color:var(--brass)}.verdict.lost b{color:#ff8d78}
@@ -253,7 +266,7 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
  .app{--u:clamp(9.5px,min(2.35vw,1.75vh),17px)}
  .table{grid-template:auto auto 1fr/1fr}.crewlist{flex-direction:row;overflow-x:auto;padding:.4em}.team{flex:0 0 7.6em;padding:.2em .3em .5em 2.5em}.team .nm,.tr{display:none}.peek{display:none!important}
  .side{position:absolute;right:0;bottom:0;left:0;flex-direction:row;align-items:flex-end;padding:.5em;pointer-events:none;z-index:20;flex-wrap:wrap}.side>*{pointer-events:auto}.side .talk{display:none;width:100%;background:#cfe2d6;border:.16em solid var(--ink);border-radius:.5em;padding:.5em}.side.open .talk{display:flex}
- .detail{position:fixed;left:50%;translate:-50%;top:31%;flex:none;pointer-events:none!important}.detail .glosses{position:absolute;bottom:100%;left:50%;translate:-50%;width:21em;font-size:.9em;max-height:13em}.side .acts{margin:0 auto 18.5em;background:var(--ink);padding:.5em;border-radius:.4em}
+ .detail{position:fixed;left:50%;translate:-50%;top:31%;flex:none;pointer-events:none!important}.detail .glosses{position:absolute;bottom:100%;left:50%;translate:-50%;width:21em;font-size:.9em;max-height:13em}.paused{top:auto;bottom:4.5em}.side .acts{margin:0 auto 18.5em;background:var(--ink);padding:.5em;border-radius:.4em}
  .tidecard:not(.now){display:none}.zone{gap:.8em .7em;flex-wrap:wrap;min-height:8em}.board{font-size:1em}.fight{font-size:1em}.fight .row{gap:.6em;flex-wrap:wrap;align-content:center}
  .rail{grid-template-columns:7em 1fr}.rail .hand{grid-column:1/-1;grid-row:1}.purse{flex-direction:row;justify-content:flex-end}.stallbar{flex-wrap:wrap}.room{grid-template-columns:1fr}.coach{bottom:20em;width:92%}
  .results .seen{display:none}.phead{flex-wrap:wrap}.phead h1{order:-1;width:100%}.dockside{top:56%}
