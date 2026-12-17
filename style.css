@@ -115,6 +115,8 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
 .planks{position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(90deg,transparent 0 11.6em,rgba(12,42,49,.28) 11.6em 11.75em),repeating-linear-gradient(91.5deg,transparent 0 2.1em,rgba(12,42,49,.07) 2.1em 2.2em,transparent 2.2em 3.7em)}
 .tbg~.planks{display:none}
+/* Mer calculée (sea.rs) : celle en CSS ne sert que sans WebGL */
+.tide-gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:none}.live>.tide-gl{display:block}.live>.sea{display:none}
 .sea{position:absolute;inset:0;top:calc(84% - var(--tide)*.46%);z-index:-1;background:var(--water);transition:top 2.2s cubic-bezier(.4,0,.2,1)}
 .sea::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 5em .3em at 20% 30%,rgba(228,236,230,.5) 98%,transparent),radial-gradient(ellipse 8em .3em at 70% 22%,rgba(228,236,230,.4) 98%,transparent),radial-gradient(ellipse 4em .3em at 46% 58%,rgba(228,236,230,.4) 98%,transparent),radial-gradient(ellipse 7em .3em at 85% 70%,rgba(228,236,230,.35) 98%,transparent),radial-gradient(ellipse 6em .3em at 12% 80%,rgba(228,236,230,.35) 98%,transparent)}
 .sea svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:2.2em;overflow:hidden}.sea path{fill:var(--water)}.sea path+path{fill:none;stroke:var(--salt);stroke-width:7}
