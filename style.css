@@ -212,6 +212,10 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .burst u{position:absolute;left:var(--x);top:2.6em;width:.34em;height:1.9em;border-radius:.3em;background:var(--c);box-shadow:0 0 0 .1em var(--ink);opacity:0;animation:lift .56s var(--d) var(--out)}
 @keyframes lift{0%{transform:translateY(1em) scaleY(.2);opacity:1}60%{opacity:1}100%{transform:translateY(-5.4em) scaleY(1.1);opacity:0}}
 .boosted .token{animation:boosted .62s var(--out)}@keyframes boosted{18%{scale:calc(1 + .16*var(--k,1));translate:0 -.5em;filter:brightness(1.35);box-shadow:0 0 0 .65em #fff3b8,0 0 2.2em 1em var(--brass)}45%{scale:.96;box-shadow:0 0 0 .55em var(--brass),0 0 1.4em .6em var(--brass)}}
+/* Un mot-clé arraché : la carte accuse le coup, son nom tombe barré */
+.stripped .token{animation:stripped .5s var(--out)}@keyframes stripped{15%{translate:-.35em 0;rotate:-4deg;filter:brightness(1.5)}35%{translate:.3em 0;rotate:3deg}60%{translate:-.12em 0;rotate:-1deg}}
+.says.lost .msg{color:var(--salt);text-decoration:line-through .11em var(--hot);animation-duration:1.5s}
+.reduced .stripped .token{animation:none}
 .boosted .stat{animation:swell .7s var(--spring)}@keyframes swell{25%{scale:calc(1.35 + .25*var(--k,1));background:#fff6d8;color:#14533a}}
 .sweep i{position:absolute;width:21em;height:7em;left:-10.5em;top:-3.5em;border-radius:50%;border:solid transparent;border-width:0 1.6em 2.5em;border-bottom-color:#fff6d8;filter:drop-shadow(0 .16em 0 var(--ink));transform:scaleY(var(--flip));animation:sweep .38s var(--out) both}
 @keyframes sweep{from{clip-path:inset(-1em 100% -1em 0)}45%{clip-path:inset(-1em 0 -1em 0);opacity:1}to{clip-path:inset(-1em 0 -1em 100%);opacity:.5}}
