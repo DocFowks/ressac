@@ -2,6 +2,10 @@
 html,body{height:100%;overflow:hidden;background:var(--deep,#17484c);color:var(--ink,#0c2a31);font-family:var(--body)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
+/* Rien ne se surligne pendant un clic glissé, sauf ce qui sert à être copié (même liste que `COPYABLE` dans main.rs). */
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none}
+input,textarea,.codebox b,.lines,.report pre{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button:disabled{cursor:not-allowed}
 :focus-visible{outline:.2em solid var(--brass);outline-offset:.15em}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:1.1}
@@ -159,14 +163,14 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .shade{position:absolute;inset:0;border-radius:2.6em 2.6em 1em 1em;background:var(--ink);opacity:calc(var(--z,0)*.3);transform:translate(calc(var(--z,0)*.5em),calc(var(--z,0)*1.5em)) scale(.97);pointer-events:none}
 .shop .piece{animation:deal .3s var(--out) backwards}.shop .piece:nth-child(2){animation-delay:35ms}.shop .piece:nth-child(3){animation-delay:70ms}.shop .piece:nth-child(4){animation-delay:105ms}.shop .piece:nth-child(5){animation-delay:140ms}.shop .piece:nth-child(n+6){animation-delay:175ms}
 @keyframes deal{from{opacity:0;translate:0 -2.2em;rotate:-5deg}}
-.piece.picked .token{outline:.25em solid #fff;outline-offset:.2em}.piece.legal .token{outline:.25em solid var(--brass);outline-offset:.2em}.piece.dim{opacity:.45}
+.piece.picked .token{outline:.25em solid #fff;outline-offset:.6em}.piece.legal .token{outline:.25em solid var(--brass);outline-offset:.6em}.piece.dim{opacity:.45}
 /* Triple à portée : rayons, ruban, et les deux exemplaires possédés répondent */
 .rays,.ribbon{display:none}
 .third .rays{display:block;position:absolute;inset:50% auto auto 50%;width:13.5em;height:13.5em;margin:-6.75em;border-radius:50%;background:repeating-conic-gradient(#ffe68a 0 10deg,transparent 10deg 22.5deg);mask:radial-gradient(closest-side,#000 72%,transparent);-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);animation:turn 14s linear infinite;pointer-events:none}
 @keyframes turn{to{rotate:360deg}}
-.third .token{box-shadow:0 0 0 .22em var(--brass),0 0 0 .4em var(--ink);animation:call 1.5s ease-in-out infinite}@keyframes call{50%{scale:1.05}}
+.third .token{box-shadow:0 0 0 .6em var(--brass),0 0 0 .78em var(--ink);animation:call 1.5s ease-in-out infinite}@keyframes call{50%{scale:1.05}}
 .third .ribbon{display:block;position:absolute;left:50%;top:-1.15em;translate:-50%;z-index:5;background:var(--hot);color:#fff;font:400 .92em/1 var(--display);padding:.32em .7em;border:.14em solid var(--ink);border-radius:.3em;rotate:-4deg;white-space:nowrap;pointer-events:none}
-.awaits .token{box-shadow:0 0 0 .22em var(--brass),0 .4em 0 rgba(12,42,49,.6);animation:call 1.5s ease-in-out infinite}
+.awaits .token{box-shadow:0 0 0 .6em var(--brass),0 .75em 0 rgba(12,42,49,.6);animation:call 1.5s ease-in-out infinite}
 .lifted :is(.rays,.ribbon){display:none}
 .choose.trio{box-shadow:0 0 0 .3em var(--brass),0 0 2.4em .5em var(--brass)}
 .reduced :is(.rays,.third .token,.awaits .token){animation:none!important}
@@ -199,7 +203,7 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .burst i{position:absolute;width:1.9em;height:.42em;margin-top:-.21em;border-radius:.3em;background:var(--c);box-shadow:0 0 0 .12em var(--ink);transform-origin:0 50%;animation:spark .42s var(--out) forwards}
 .burst u{position:absolute;left:var(--x);top:2.6em;width:.34em;height:1.9em;border-radius:.3em;background:var(--c);box-shadow:0 0 0 .1em var(--ink);opacity:0;animation:lift .56s var(--d) var(--out)}
 @keyframes lift{0%{transform:translateY(1em) scaleY(.2);opacity:1}60%{opacity:1}100%{transform:translateY(-5.4em) scaleY(1.1);opacity:0}}
-.boosted .token{animation:boosted .62s var(--out)}@keyframes boosted{18%{scale:calc(1 + .16*var(--k,1));translate:0 -.5em;filter:brightness(1.35);box-shadow:0 0 0 .3em #fff3b8,0 0 2.2em .7em var(--brass)}45%{scale:.96;box-shadow:0 0 0 .2em var(--brass),0 0 1.4em .3em var(--brass)}}
+.boosted .token{animation:boosted .62s var(--out)}@keyframes boosted{18%{scale:calc(1 + .16*var(--k,1));translate:0 -.5em;filter:brightness(1.35);box-shadow:0 0 0 .65em #fff3b8,0 0 2.2em 1em var(--brass)}45%{scale:.96;box-shadow:0 0 0 .55em var(--brass),0 0 1.4em .6em var(--brass)}}
 .boosted .stat{animation:swell .7s var(--spring)}@keyframes swell{25%{scale:calc(1.35 + .25*var(--k,1));background:#fff6d8;color:#14533a}}
 .sweep i{position:absolute;width:21em;height:7em;left:-10.5em;top:-3.5em;border-radius:50%;border:solid transparent;border-width:0 1.6em 2.5em;border-bottom-color:#fff6d8;filter:drop-shadow(0 .16em 0 var(--ink));transform:scaleY(var(--flip));animation:sweep .38s var(--out) both}
 @keyframes sweep{from{clip-path:inset(-1em 100% -1em 0)}45%{clip-path:inset(-1em 0 -1em 0);opacity:1}to{clip-path:inset(-1em 0 -1em 100%);opacity:.5}}
@@ -212,6 +216,14 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .acting{animation:acting .42s var(--out)}@keyframes acting{30%{scale:1.14;filter:brightness(1.25);box-shadow:0 0 0 .3em var(--brass),0 .5em 0 rgba(12,42,49,.6)}}
 .forged{animation:forged .7s var(--out)}@keyframes forged{0%{scale:.2;filter:brightness(2.4)}45%{scale:1.22;filter:brightness(1.5)}70%{scale:.96}}
 .shelf.raised{animation:raised .6s var(--out)}@keyframes raised{30%{background-color:rgba(255,211,92,.55);border-color:var(--brass)}}
+/* Coup porté par un effet : canon, tentacule d'un Léviathan, foudre du Coup de tabac */
+.strike i{position:absolute;width:8em;height:7.5em;left:-4em;top:-3.75em;background:url(cadres/effet_canon.webp) center/contain no-repeat;animation:strike .5s var(--out) both}.strike.tentacule i{height:10em;top:-6em;background-image:url(cadres/effet_tentacule.webp);transform-origin:50% 100%}.strike.tempete i{height:9.8em;top:-7em;background-image:url(cadres/effet_tempete.webp);transform-origin:50% 0}
+@keyframes strike{from{scale:.3;opacity:0}22%{scale:1.1;opacity:1}65%{scale:1;opacity:1}to{scale:1.06;opacity:0}}
+/* Découverte : les cartes arrivent de dos et se retournent */
+.discover .choose::before{content:"";position:absolute;inset:0;z-index:1;border-radius:1em;background:url(cadres/dos_carte.webp) center/100% 100% no-repeat;scale:0 1;pointer-events:none;animation:back .62s var(--d,0ms) backwards}.discover .choose>.card{animation:face .62s var(--d,0ms) backwards}
+.discover .choose:nth-child(2){--d:90ms}.discover .choose:nth-child(3){--d:180ms}
+@keyframes back{0%,55%{scale:1 1}76%,to{scale:0 1}}@keyframes face{0%,76%{scale:0 1}to{scale:1 1}}
+.reduced .discover .choose::before{display:none}
 /* Gel : givre taillé sur chaque carte, glaçons sous l'étal */
 .ice{display:none;position:absolute;inset:1.15em .15em 2.75em;border-radius:2.4em 2.4em .2em .2em;overflow:hidden;pointer-events:none;z-index:3}.ice svg{width:100%;height:100%;display:block}
 .pane{fill:#cdeef8;opacity:.3}.rime{fill:#f4fdff;stroke:#2d6f86;stroke-width:1.5;vector-effect:non-scaling-stroke}.glint{fill:none;stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.7}
@@ -222,7 +234,7 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .flakes i{position:absolute;left:var(--x);top:2.5em;color:#fff;font-size:calc(1.3em*var(--s));line-height:0;filter:drop-shadow(0 0 .08em #2d6f86);animation:flake .75s var(--d) var(--out) backwards}@keyframes flake{from{transform:translateY(2em) rotate(0);opacity:0}35%{opacity:1}to{transform:translateY(-5em) rotate(var(--r));opacity:0}}
 .shards i{position:absolute;left:var(--x);top:-2em;width:calc(1.5em*var(--s));height:calc(1.8em*var(--s));background:#f4fdff;clip-path:polygon(50% 0,100% 60%,35% 100%,0 35%);animation:shard .7s var(--d) cubic-bezier(.4,0,.9,.6) both}@keyframes shard{from{transform:rotate(0)}to{transform:translateY(8em) rotate(var(--r));opacity:0}}
 .reduced :is(.rime,.pane,.glint),.reduced .shelf.iced::after{animation:none!important}
-.actor.read .token{outline:.25em solid #fff;outline-offset:.2em}@media(hover:hover){.actor:hover .token{filter:brightness(1.08)}}
+.actor.read .token{outline:.25em solid #fff;outline-offset:.6em}@media(hover:hover){.actor:hover .token{filter:brightness(1.08)}}
 .paused{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--ink);color:var(--salt);font-weight:800;padding:.5em 1em;border-radius:.4em;z-index:8;pointer-events:none}
 .whocard{position:absolute;left:1em;z-index:12;animation:look .16s var(--out);font-size:.82em}.foe .whocard{top:5.4em}.mine .whocard{bottom:5.4em}
 .outmsg .row{display:flex;gap:.8em;flex-wrap:wrap;justify-content:center}.lull{margin:auto}
@@ -240,6 +252,7 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .fight .row{display:flex;justify-content:center;align-items:center;gap:1em;flex-wrap:nowrap;position:relative}.who{position:absolute;left:1em;font:400 1em var(--display)}.foe .who{top:.8em}.mine .who{bottom:.8em}
 .actor{position:relative;cursor:pointer;transition:translate .2s}.actor.enter{animation:enter .3s backwards}.actor.lunge{animation:lunge .44s;z-index:5}.actor.hurt{animation:hurt .28s}.actor.dying{animation:dying .24s forwards}.actor.trigger .token{animation:flash .3s}
 @keyframes enter{from{opacity:0;translate:0 1.6em}}@keyframes lunge{0%{transform:none}43%{transform:translate(var(--dx),var(--dy)) scale(1.08)}100%{transform:none}}@keyframes hurt{25%{translate:-.35em 0;rotate:-3deg}60%{translate:.3em 0;rotate:2deg}}@keyframes dying{to{opacity:0;scale:.7;rotate:14deg}}@keyframes flash{50%{filter:brightness(1.5)}}
+.pop .num{filter:drop-shadow(0 0 .09em #b3200f) drop-shadow(0 0 .09em #b3200f)}.pop .num,.pop .num:is(.two,.many){font-size:1.15em}
 .pop{position:absolute;left:50%;top:24%;translate:-50%;font:400 2em/1 var(--display);color:#fff;-webkit-text-stroke:.24em #8f1f12;paint-order:stroke;animation:rise .7s forwards;pointer-events:none;z-index:6}@keyframes rise{0%{scale:.5}20%{scale:1.2}70%{opacity:1}100%{opacity:0;translate:-50% -1em}}
 .verdict{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--ink);color:var(--salt);padding:.8em 1.8em;border-radius:.5em;text-align:center;z-index:10;animation:pop .25s}.verdict b{display:block;font:400 2em var(--display)}.verdict.won b{color:var(--brass)}.verdict.lost b{color:#ff8d78}
 .skip{position:absolute;right:1em;bottom:1em;font-size:.82em}.other{position:absolute;left:50%;translate:-50%;bottom:4.4em;display:flex;gap:.6em;z-index:9}
