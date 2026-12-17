@@ -309,7 +309,7 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .price{position:absolute;left:50%;bottom:-1.35em;translate:-50%;z-index:4;background:#fff6d8;color:var(--ink);border:.14em solid var(--ink);border-radius:.25em .25em .5em .5em;padding:.3em .5em .22em;box-shadow:0 .16em 0 rgba(12,42,49,.55);rotate:-2deg;pointer-events:none}
 .price::before{content:"";position:absolute;left:50%;bottom:100%;width:.13em;height:.5em;background:var(--ink);translate:-50%}
 .price.short{background:#dcd9cf;color:#a3210f}
-.shop .token .cost{display:none}.piece.lifted .price{opacity:0}.shelf .zone{padding-bottom:1.9em}
+.shop .token .cost{display:none}.shop .token .badges{bottom:1.8em}.piece.lifted .price{opacity:0}.shelf .zone{padding-bottom:1.9em}
 .powerbtn .price{bottom:-.75em}.tip small{display:block;color:var(--water);font-weight:700;margin:.15em 0 .35em}
 .sellhint{grid-auto-flow:column;justify-content:center;align-content:center;gap:.6em}
 .till{background:var(--ink);color:var(--salt);border-radius:.4em .4em 0 0;padding:.5em .5em .1em;margin-bottom:-.75em;position:relative}
