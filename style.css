@@ -397,4 +397,50 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
  .powerbtn:disabled{background-image:url(cadres/ui_pouvoir_use.webp)}
  .powerbtn .art{position:absolute;left:19%;top:28.6%;width:62%;height:54.5%;border-radius:50%;overflow:hidden;border:.16em solid var(--ink)}
  @media(hover:hover){.powerbtn:hover:not(:disabled,.passive){--lum:brightness(1.08)}}
+ /* Prix : étiquette de criée pendue sous la marchandise */
+ .price{width:2.9em;height:3em;bottom:-2em;padding:1.05em 0 0;display:grid;place-items:center;border:0;border-radius:0;box-shadow:none;background:url(cadres/ui_etiquette_prix.webp) center/100% 100% no-repeat;filter:drop-shadow(0 .12em 0 rgba(12,42,49,.5))}
+ .price::before{display:none}.price.short{filter:grayscale(.85) brightness(.95)}
+ .shelf .zone{padding-bottom:2.5em}.powerbtn .price{bottom:-1.5em}
+ /* Or : la même pièce frappée d'une ancre partout */
+ .po>i,.pips i,.coin::before{background:url(cadres/ui_piece.webp) center/contain no-repeat;border:0;border-radius:0}
+ .po>i{width:1.2em;height:1.2em}.pips i{width:1.1em;height:1.1em}
+ .pips .spend{background-image:url(cadres/ui_piece.webp);filter:brightness(1.25) drop-shadow(0 0 .12em var(--coral))}
+ .pips .lack{background:url(cadres/ui_piece_vide.webp) center/contain no-repeat;border:0;filter:drop-shadow(0 0 .1em #ff8d78)}
+ .pips .gain{background-image:url(cadres/ui_piece.webp);filter:hue-rotate(55deg) brightness(1.1)}
+ .coin::before{width:2.1em;height:2.1em;left:-1.05em;top:-1.05em}
+ /* Bourse : les pièces flottent au-dessus de l'ouverture, le total s'écrit sur le cuir ; la cloche sonne quand le tour est rendu */
+ .purse{position:relative}
+ .till{background:none;padding:0 4.4em 0 .2em;margin-bottom:-1.5em;z-index:1}
+ .coins{width:7.8em;height:5em;padding:2.3em .8em 0;background:url(cadres/ui_bourse.webp) center/100% 100% no-repeat;border-radius:0;color:var(--salt);align-content:center;gap:0 .3em;text-shadow:0 .08em 0 var(--ink)}
+ .coins b{font-size:1.7em;color:#f6e3a6;-webkit-text-stroke:.14em var(--ink);paint-order:stroke}
+ .coins small{position:absolute;right:0;bottom:calc(100% + .2em);width:auto;background:var(--ink);border-radius:.3em;padding:.1em .5em;text-shadow:none}
+ .purse::after{content:"";position:absolute;right:.2em;bottom:3.9em;width:3.9em;height:4.4em;background:url(cadres/ui_cloche.webp) center top/contain no-repeat;transform-origin:50% 8%;transition:rotate .34s var(--spring);pointer-events:none}
+ .purse:has(.end:hover)::after{rotate:-9deg}
+ .purse:has(.end.alt)::after{background-image:url(cadres/ui_cloche_sonne.webp)}
+ /* Niveau de la criée : une caisse pleine par niveau atteint */
+ .stars{gap:.15em;align-items:flex-end}
+ .stars i,.painted .stars i:not(.on){width:1.9em;height:1.3em;border:0;border-radius:0;background:url(cadres/ui_niveau_vide.webp) center bottom/contain no-repeat}
+ .stars i.on{background-image:url(cadres/ui_niveau_plein.webp)}
+ /* Marée : l'eau monte le long du pieu ; sablier devant le temps restant */
+ .gauge{width:.95em;height:3em;border:0;border-radius:0;overflow:visible;background:url(cadres/ui_maree.webp) center/100% 100% no-repeat}
+ .gauge i{width:56%;margin:0 auto .5em;background:var(--water);opacity:.82;border-radius:.1em;box-shadow:0 -.1em 0 var(--salt)}
+ .clock span::before{content:"";display:inline-block;width:.74em;height:1em;margin-right:.3em;vertical-align:-.12em;background:url(cadres/ui_sablier.webp) center/contain no-repeat}
+ /* Réglages : anneau d'amarrage pour les cases, barre à roue sur un bout de cordage pour les curseurs */
+ & input[type=checkbox]{-webkit-appearance:none;appearance:none;width:1.7em;height:1.7em;flex:none;border:0;background:url(cadres/ui_case_vide.webp) center/contain no-repeat;cursor:pointer;filter:grayscale(.75) brightness(.92);transition:scale .2s var(--spring)}
+ & input[type=checkbox]:checked{background-image:url(cadres/ui_case_cochee.webp);filter:none;scale:1.18}
+ & input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:1.8em;cursor:pointer}
+ & input[type=range]::-webkit-slider-runnable-track{height:.8em;background:url(cadres/ui_curseur_rail.webp) center/100% 100% no-repeat}
+ & input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.8em;height:1.8em;margin-top:-.5em;border:0;background:url(cadres/ui_curseur_poignee.webp) center/contain no-repeat}
+ & input[type=range]::-moz-range-track{height:.8em;background:url(cadres/ui_curseur_rail.webp) center/100% 100% no-repeat}
+ & input[type=range]::-moz-range-thumb{width:1.8em;height:1.8em;border:0;border-radius:0;background:url(cadres/ui_curseur_poignee.webp) center/contain no-repeat}
+ /* Fonds : la carte marine du capitaine de port sous les menus, le port au matin ou sous la pluie en fin de partie */
+ .page{background:linear-gradient(rgba(190,218,206,.38),rgba(190,218,206,.38)),#b9d5c9 url(cadres/ui_fond_menu.webp) center/cover no-repeat}
+ .table:has(.results){background:linear-gradient(rgba(12,42,49,.25),rgba(12,42,49,.25)),url(cadres/ui_fond_defaite.webp) center/cover no-repeat}
+ .table:has(.results>h1.won){background:url(cadres/ui_fond_victoire.webp) center/cover no-repeat}
+ .table:has(.results)>:is(.tbg,.planks,.sea,.tide-gl){display:none}
+ /* Places du salon et lignes de résultats : les mêmes planches que la liste des capitaines */
+ .seat,.results li{background:none;color:var(--salt);border:.3em solid transparent;border-image:url(cadres/ui_plaque_joueur.webp) 100 30 fill/1.26em .4em}
+ .seat.ready,.results li.mine{border-image-source:url(cadres/ui_plaque_joueur_moi.webp);color:var(--ink)}
+ .seat.bot{border:.14em dashed var(--ink);border-image:none;color:var(--ink)}
+ @media (max-width:900px),(orientation:portrait){.purse::after{display:none}.till{display:none}.coins{width:6.6em;height:4.3em;padding-top:2em}}
 }
