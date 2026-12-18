@@ -434,7 +434,10 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
  & input[type=range]::-moz-range-track{height:.8em;background:url(cadres/ui_curseur_rail.webp) center/100% 100% no-repeat}
  & input[type=range]::-moz-range-thumb{width:1.8em;height:1.8em;border:0;border-radius:0;background:url(cadres/ui_curseur_poignee.webp) center/contain no-repeat}
  /* Fonds : la carte marine du capitaine de port sous les menus, le port au matin ou sous la pluie en fin de partie */
- .page{background:linear-gradient(rgba(190,218,206,.38),rgba(190,218,206,.38)),#b9d5c9 url(cadres/ui_fond_menu.webp) center/cover no-repeat}
+ .grid{row-gap:2.3em}
+ .page{background:#b9d5c9 url(cadres/ui_fond_menu.webp) center/cover no-repeat}
+ /* Le contenu se lit sur une feuille posée sur la carte : le décor ne passe jamais sous un texte */
+ .pbody{margin:.9em clamp(.7em,4vw,4.5em) 1.1em;border:1.4em solid transparent;border-image:url(cadres/ui_panneau_papier.webp) 84 fill/2.3em;padding:.7em clamp(.5em,2vw,2.2em) 2em}
  .table:has(.results){background:linear-gradient(rgba(12,42,49,.25),rgba(12,42,49,.25)),url(cadres/ui_fond_defaite.webp) center/cover no-repeat}
  .table:has(.results>h1.won){background:url(cadres/ui_fond_victoire.webp) center/cover no-repeat}
  .table:has(.results)>:is(.tbg,.planks,.sea,.tide-gl){display:none}
@@ -442,5 +445,5 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
  .seat,.results li{background:none;color:var(--salt);border:.3em solid transparent;border-image:url(cadres/ui_plaque_joueur.webp) 100 30 fill/1.26em .4em}
  .seat.ready,.results li.mine{border-image-source:url(cadres/ui_plaque_joueur_moi.webp);color:var(--ink)}
  .seat.bot{border:.14em dashed var(--ink);border-image:none;color:var(--ink)}
- @media (max-width:900px),(orientation:portrait){.purse::after{display:none}.till{display:none}.coins{width:6.6em;height:4.3em;padding-top:2em}}
+ @media (max-width:900px),(orientation:portrait){.pbody{margin:.3em 0 .4em;border-width:.7em;border-image-width:1.3em;padding:.6em 0 2em}.purse::after{display:none}.till{display:none}.coins{width:6.6em;height:4.3em;padding-top:2em}}
 }
