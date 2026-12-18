@@ -334,3 +334,67 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .watchtag{display:inline-flex;align-items:center;gap:.4em;font-weight:700;white-space:nowrap}
 .spectating :is(.act,.end,.powerbtn,.choose,.veil.discover .pill){pointer-events:none}.spectating .piece{cursor:default}.spectating :is(.end,.coach,.veil.discover>.pill){display:none}.spectating .veil.discover{top:3.4em}
 @media (max-width:900px),(orientation:portrait){.till{display:none}.watchtag{font-size:0;gap:0}.watchtag .icw{font-size:16px}}
+
+/* Habillage peint : chaque élément est un objet du port (images `content/cadres/ui_*`, découpées en neuf).
+   Le contraste renforcé garde les aplats ci-dessus. --lum : éclairage au survol ou à l'état inactif. */
+.app:not(.contrast){
+ .big,.act,.pill,.back,.seg button{background:none;border-style:solid;border-color:transparent;box-shadow:none;filter:var(--lum,) var(--sh,)}
+ .big,.act{--sh:drop-shadow(0 calc(var(--drop) + var(--up) - var(--press)) 0 var(--ink))}
+ .big{border-width:.5em 1.85em;padding:.41em .1em;border-image:url(cadres/ui_bouton_laiton.webp) 34 104 fill/.55em 1.67em}
+ .big.alt{border-image-source:url(cadres/ui_bouton_sel.webp)}
+ .big:disabled{--lum:grayscale(.9) brightness(.9);color:#213c3c}
+ .purse .big{border-width:.5em 1.5em;padding:.41em 0}
+ .act{border-width:.4em 1.5em;padding:.16em .1em;border-image:url(cadres/ui_bouton_sel.webp) 34 104 fill/.48em 1.46em}
+ .act:disabled{--lum:grayscale(1) brightness(.8);color:#213c3c}
+ .act[aria-pressed=true]{border-image-source:url(cadres/ui_bouton_ardoise.webp);color:var(--salt)}
+ .pill,.seg button{border-width:.3em .6em .3em 1.15em;padding:.18em .2em;border-image:url(cadres/ui_etiquette.webp) 30 44 30 72 fill/.44em .65em .44em 1.06em}
+ .seg button{padding:.24em .3em}
+ .seg [aria-checked=true],.seg [aria-pressed=true]{border-image-source:url(cadres/ui_etiquette_active.webp);color:var(--salt)}
+ .pill.hot,.pill.danger{border-width:.3em 1.3em;border-image:url(cadres/ui_bouton_laiton.webp) 34 104 fill/.44em 1.36em}
+ .pill.danger{border-image-source:url(cadres/ui_bouton_corail.webp);color:var(--ink)}
+ .back{border-width:.35em 1.4em;padding:.14em .1em;color:var(--salt);border-image:url(cadres/ui_bouton_ardoise.webp) 34 104 fill/.45em 1.38em}
+ @media(hover:hover){
+  .big:hover:not(:disabled),.pill:hover:not(:disabled),.seg button:hover{--lum:brightness(1.07)}
+  .back:hover{--lum:brightness(1.3);background:none;color:var(--salt)}
+ }
+ & input:not([type=checkbox],[type=range]),& select{background:none;border:solid transparent;border-width:.35em 1.3em;padding:.25em .1em;border-image:url(cadres/ui_champ.webp) 34 80 fill/.55em 1.28em}
+
+ .sheet,.auth{background:none;border:1.4em solid transparent;border-radius:0;padding:.4em .9em .8em;border-image:url(cadres/ui_panneau_papier.webp) 84 fill/2.3em}
+ .note{background:none;border:1em solid transparent;border-radius:0;padding:.3em .4em;border-image:url(cadres/ui_panneau_papier.webp) 84 fill/1.7em}
+ .mode{background:none;border:1.2em solid transparent;border-radius:0;padding:.9em 1.1em 1em;border-image:url(cadres/ui_panneau_bois.webp) 120 fill/2.5em}
+ .mode[aria-checked=true]{outline:.24em solid var(--brass);outline-offset:-.3em;border-radius:1.1em;filter:brightness(1.14) saturate(1.3)}
+ .tip,.tidecard p,.glosses,.verdict,.herobox>.why{background:none;border:.7em solid transparent;border-radius:0;padding:.2em .4em .35em;border-image:url(cadres/ui_panneau_ardoise.webp) 90 fill/1.25em}
+ .verdict{padding:.4em 1.4em}
+ :is(.pick,.results,.outmsg)>h1,.discover h1{background:none;color:var(--salt);border:solid transparent;border-width:0 1.3em;border-radius:0;padding:.32em .5em .38em;border-image:url(cadres/ui_bandeau.webp) 0 110 fill/0 1.31em}
+ .results>h1.won{color:var(--brass)}
+ .phead,.banner{background:var(--ink) url(cadres/ui_barre_haut.webp) 0 0/auto 100% repeat-x}
+ .phead{padding-bottom:1.6em}.banner{padding-bottom:1.25em}
+
+ /* Capitaines : une planche par équipe, une bouée pour sa vie, un cerclage de hublot par portrait */
+ .team{background:none;color:var(--salt);border:.3em solid transparent;padding:.2em .4em .55em 3em;border-image:url(cadres/ui_plaque_joueur.webp) 100 30 fill/1.26em .4em}
+ .team.mine{border-image-source:url(cadres/ui_plaque_joueur_moi.webp);color:var(--ink)}
+ .team.out{border-image-source:url(cadres/ui_plaque_joueur_coulee.webp);color:#f1f5ee;text-shadow:0 .07em 0 var(--ink)}
+ .hpn{left:-.35em;translate:0 -52%;width:3.3em;height:3.3em;display:grid;place-items:center;font-size:.9em;color:#fff;background:url(cadres/ui_vie.webp) center/contain no-repeat}
+ .team.out .hpn{filter:grayscale(1) brightness(.85)}
+ .bar{left:.5em;right:.5em;bottom:.2em;height:.26em;border-radius:.2em}
+ .team .tr{background:var(--brass);color:var(--ink);text-shadow:none}
+ .mate.pass{color:var(--ink)}
+ .crewlist:hover{z-index:6}
+ .avatar{border:0}.avatar::after{content:"";position:absolute;inset:0;background:url(cadres/ui_cerclage.webp) center/100% 100%;pointer-events:none}
+ .seat.bot .avatar{border:.16em dashed var(--ink)}.seat.bot .avatar::after{display:none}
+ .face{position:relative;isolation:isolate;margin:1.7em}.face::before{content:"";position:absolute;inset:-1.7em;z-index:-1;background:url(cadres/ui_hublot.webp) center/contain no-repeat}
+ .face .avatar{border:.16em solid var(--ink)}.face .avatar::after{display:none}
+
+ /* Fiche de capitaine : le portrait passe derrière la fenêtre du cadre, le parchemin s'allonge avec le texte */
+ .hero{background:none;color:var(--ink);text-shadow:none;border:0;border-radius:0;padding:12.75em 1.9em 1.9em;min-height:20em}
+ .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border:solid transparent;border-width:14em 1.75em 1.75em;border-image:url(cadres/ui_cartouche.webp) 640 80 80 fill}
+ .hart{inset:.9em .9em auto;height:10.1em;border:0;border-radius:.3em}
+ .hero>:is(h3,p){position:relative;z-index:2}.hero h3{text-align:center;padding:0 1.3em}
+ .armor{z-index:2;top:10.72em;right:1.5em}
+
+ /* Pouvoir : médaillon, terni quand il ne peut plus servir */
+ .powerbtn{width:7em;height:7.96em;border:0;border-radius:50%;box-shadow:none;background:url(cadres/ui_pouvoir.webp) center/100% 100% no-repeat;filter:var(--lum,) drop-shadow(0 calc(.2em + var(--up) - var(--press)) 0 rgba(12,42,49,.6))}
+ .powerbtn:disabled{background-image:url(cadres/ui_pouvoir_use.webp)}
+ .powerbtn .art{position:absolute;left:19%;top:28.6%;width:62%;height:54.5%;border-radius:50%;overflow:hidden;border:.16em solid var(--ink)}
+ @media(hover:hover){.powerbtn:hover:not(:disabled,.passive){--lum:brightness(1.08)}}
+}
