@@ -361,7 +361,7 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 
  .sheet,.auth{background:none;border:1.4em solid transparent;border-radius:0;padding:.4em .9em .8em;border-image:url(cadres/ui_panneau_papier.webp) 84 fill/2.3em}
  .note{background:none;border:1em solid transparent;border-radius:0;padding:.3em .4em;border-image:url(cadres/ui_panneau_papier.webp) 84 fill/1.7em}
- .mode{background:none;border:1.2em solid transparent;border-radius:0;padding:.9em 1.1em 1em;border-image:url(cadres/ui_panneau_bois.webp) 120 fill/2.5em}
+ .mode{background:none;color:var(--ink);font-weight:600;border:1.2em solid transparent;border-radius:0;padding:1.3em 1.7em 1.2em;border-image:url(cadres/ui_panneau_bois.webp) 120 fill/2.5em}
  .mode[aria-checked=true]{outline:.24em solid var(--brass);outline-offset:-.3em;border-radius:1.1em;filter:brightness(1.14) saturate(1.3)}
  .tip,.tidecard p,.glosses,.verdict,.herobox>.why{background:none;border:.7em solid transparent;border-radius:0;padding:.2em .4em .35em;border-image:url(cadres/ui_panneau_ardoise.webp) 90 fill/1.25em}
  .verdict{padding:.4em 1.4em}
