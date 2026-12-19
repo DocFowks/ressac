@@ -349,6 +349,8 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .app:not(.contrast){
  .big,.act,.pill,.back,.seg button{background:none;border-style:solid;border-color:transparent;box-shadow:none;filter:var(--lum,) var(--sh,)}
  .big,.act{--sh:drop-shadow(0 calc(var(--drop) + var(--up) - var(--press)) 0 var(--ink))}
+ /* L'anneau d'encre du clic suit la boîte du texte, pas l'objet peint : il dessinerait un cadre au milieu du bouton. */
+ :is(.big,.act,.pill,.powerbtn)::after{display:none}
  .big{border-width:.5em 1.85em;padding:.41em .1em;border-image:url(cadres/ui_bouton_laiton.webp) 34 104 fill/.55em 1.67em}
  .big.alt{border-image-source:url(cadres/ui_bouton_sel.webp)}
  .big:disabled{--lum:grayscale(.9) brightness(.9);color:#213c3c}
