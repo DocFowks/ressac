@@ -231,6 +231,15 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 /* Coup porté par un effet : canon, tentacule d'un Léviathan, foudre du Coup de tabac */
 .strike i{position:absolute;width:8em;height:7.5em;left:-4em;top:-3.75em;background:url(cadres/effet_canon.webp) center/contain no-repeat;animation:strike .5s var(--out) both}.strike.tentacule i{height:10em;top:-6em;background-image:url(cadres/effet_tentacule.webp);transform-origin:50% 100%}.strike.tempete i{height:9.8em;top:-7em;background-image:url(cadres/effet_tempete.webp);transform-origin:50% 0}
 @keyframes strike{from{scale:.3;opacity:0}22%{scale:1.1;opacity:1}65%{scale:1;opacity:1}to{scale:1.06;opacity:0}}
+/* Planches peintes (cadres/anim_*.webp) : une bande d'images jouée par à-coups. --img, --w, --y, --t, --k viennent de show.rs */
+.anim{scale:var(--k,1)}.anim.fauchage{scale:1 var(--k,1)}
+.anim i{position:absolute;width:var(--w);height:var(--w);left:calc(var(--w)/-2);top:calc(var(--w)/-2 + var(--y,0em));background:var(--img) 0 0/900% 100% no-repeat;animation:frames var(--t,.54s) steps(9,jump-none) both}
+.anim.n8 i{background-size:800% 100%;animation-timing-function:steps(8,jump-none)}.anim.fauchage i{height:calc(var(--w)/2);top:calc(var(--w)/-4)}
+@keyframes frames{to{background-position:100% 0}}
+.dart i{position:absolute;width:7.6em;height:3.8em;left:-6.99em;top:-1.9em;transform-origin:92% 50%;background:var(--img) 0 0/800% 100% no-repeat;animation:dart var(--t) cubic-bezier(.45,.05,.75,.6) both,frames var(--t) steps(8,jump-none) both}
+.dart.spin i{--a:0deg;--f:1;left:-5.7em;transform-origin:75% 50%}
+@keyframes dart{from{transform:translate(0,0) rotate(var(--a)) scaleY(var(--f,1))}to{transform:translate(var(--dx),var(--dy)) rotate(var(--a)) scaleY(var(--f,1))}}
+.warm{width:1px;height:1px;opacity:0}
 /* Découverte : les cartes arrivent de dos et se retournent */
 .discover .choose::before{content:"";position:absolute;inset:0;z-index:1;border-radius:1em;background:url(cadres/dos_carte.webp) center/100% 100% no-repeat;scale:0 1;pointer-events:none;animation:back .62s var(--d,0ms) backwards}.discover .choose>.card{animation:face .62s var(--d,0ms) backwards}
 .discover .choose:nth-child(2){--d:90ms}.discover .choose:nth-child(3){--d:180ms}
