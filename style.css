@@ -297,6 +297,13 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .report pre{font:500 .86em/1.35 var(--body);white-space:pre-wrap;overflow-wrap:anywhere;max-height:9em;overflow:auto;background:rgba(255,255,255,.5);border-radius:.3em;padding:.5em .7em;user-select:text}
 .contrast{--water:#3f9c8b;--salt:#fff}.contrast .token .art{filter:contrast(1.15)}.contrast .token,.contrast .card{border-width:.3em}
 
+/* Rangée pleine et grande taille d'interface : la rangée rapetisse pour tenir entre les deux panneaux, au lieu de passer dessous.
+   Une pièce fait 6,59em et l'écart 1,05em, soit 7,64em par pièce, plus 4em de marges et de bords ; les panneaux prennent 31,5em. Le plateau compte la place d'une pièce qu'on y pose. */
+@media (min-width:901px) and (orientation:landscape){
+ .board{font-size:min(1.26em,var(--fit,99em))}.shelf{font-size:min(1.16em,var(--fit,99em))}.fight{font-size:min(1.22em,var(--fit,99em))}
+ .board:has(>.piece:nth-child(5 of .piece)),.shelf:has(.piece:nth-child(6 of .piece)),.fight:has(.actor:nth-child(6 of .actor)){--fit:calc((100vw - 31.5em)/48.8)}
+ .board:has(>.piece:nth-child(6 of .piece)),.shelf:has(.piece:nth-child(7 of .piece)),.fight:has(.actor:nth-child(7 of .actor)){--fit:calc((100vw - 31.5em)/56.4)}
+}
 /* Petits écrans : les équipages passent en bandeau, le détail en feuille */
 @media (max-width:900px),(orientation:portrait){
  .app{--u:clamp(9.5px,min(2.35vw,1.75vh),17px)}
