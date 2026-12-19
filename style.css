@@ -171,6 +171,17 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 @media(max-width:700px){.piece[data-lash=now]::before{left:-.4em}}
 @keyframes lash{to{translate:.5em -50%}}
 .reduced .piece[data-lash]::before{animation:none}
+.fx>.cast{inset:0;width:auto;height:auto}.cast svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round}
+.cast .under{stroke:var(--ink);stroke-width:calc(var(--w)*2.1);opacity:.85}.cast .cord{stroke:var(--salt);stroke-width:var(--w)}
+.cast .ring{stroke:var(--salt);stroke-width:var(--w)}.cast .ticks{stroke:var(--salt);stroke-width:calc(var(--w)*1.2);opacity:0;transition:opacity .15s}
+.cast.on :is(.cord,.ring,.ticks){stroke:var(--brass)}.cast.on .ticks{opacity:1}.cast.on .cord{animation:castflow .35s linear infinite}
+@keyframes castflow{to{stroke-dashoffset:calc(var(--dash)*-1)}}
+.cast.fired path:is(.cord,.under){stroke-dasharray:1 1;animation:castfire .26s var(--out) forwards}.cast.fired .eye{animation:casthit .3s var(--out) forwards}
+@keyframes castfire{to{stroke-dashoffset:-1}}@keyframes casthit{40%{stroke-width:calc(var(--w)*3)}to{opacity:0}}
+.reduced .cast *{animation:none}
+.piece[data-cast=no]{opacity:.45}.piece[data-cast=may]>.token{outline:.16em solid color-mix(in srgb,var(--brass) 75%,transparent);outline-offset:.55em}
+.table .piece[data-cast=now]>.token{translate:0 -.3em;scale:1.05}
+.piece[data-cast=now]::after{content:attr(data-cast-name);position:absolute;z-index:6;pointer-events:none;left:50%;top:-2.3em;translate:-50%;padding:.15em .6em;border-radius:.3em;background:var(--ink);color:var(--brass);font:400 .95em/1.3 var(--display);white-space:nowrap}
 .piece.picked .token{outline:.25em solid #fff;outline-offset:.6em}.piece.legal .token{outline:.25em solid var(--brass);outline-offset:.6em}.piece.dim{opacity:.45}
 /* Triple à portée : rayons, ruban, et les deux exemplaires possédés répondent */
 .rays,.ribbon{display:none}
