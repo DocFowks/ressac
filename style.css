@@ -39,6 +39,7 @@ small{font-size:.82em}
 .big.alt{background:var(--salt)}
 .big:disabled{background:#9db5ae;color:#213c3c}
 .pill{background:var(--salt);border:.14em solid var(--ink);border-radius:.4em;padding:.34em .75em;font-weight:700;display:inline-flex;gap:.4em;align-items:center}
+a.pill{color:var(--ink);text-decoration:none}.discord svg{width:1.35em;height:1.35em;fill:#5865f2;flex:none}
 .pill:disabled{opacity:.5}.pill.send{flex-wrap:wrap}.pill.send small{width:100%;font-weight:600;font-size:.82em;text-align:left}.pill.send:disabled{opacity:.75}
 .pill.hot{background:var(--brass)}.pill.danger{background:var(--hot);color:#fff}
 .pill em,.chatbtn em{font-style:normal;background:var(--hot);color:#fff;border-radius:1em;padding:0 .45em}
