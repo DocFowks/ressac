@@ -126,13 +126,47 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .sea::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 5em .3em at 20% 30%,rgba(228,236,230,.5) 98%,transparent),radial-gradient(ellipse 8em .3em at 70% 22%,rgba(228,236,230,.4) 98%,transparent),radial-gradient(ellipse 4em .3em at 46% 58%,rgba(228,236,230,.4) 98%,transparent),radial-gradient(ellipse 7em .3em at 85% 70%,rgba(228,236,230,.35) 98%,transparent),radial-gradient(ellipse 6em .3em at 12% 80%,rgba(228,236,230,.35) 98%,transparent)}
 .sea svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:2.2em;overflow:hidden}.sea path{fill:var(--water)}.sea path+path{fill:none;stroke:var(--salt);stroke-width:7}
 .banner{grid-column:1/-1;display:flex;align-items:stretch;gap:1em;background:var(--ink);color:var(--salt);padding:.45em .8em;z-index:5}
-.tides{display:flex;gap:.5em;flex:1}.tidecard{position:relative;display:flex;gap:.55em;align-items:center;padding:.15em .7em .15em .3em;border-radius:.35em;opacity:.72}.tidecard.now{background:var(--deep);opacity:1}.tidecard b{display:block;line-height:1.1}
+.tides{display:flex;gap:.5em;flex:1;min-width:0}.tidecard{position:relative;display:flex;gap:.55em;align-items:center;padding:.15em .7em .15em .3em;border-radius:.35em;opacity:.72}.tidecard.now{background:var(--deep);opacity:1}.tidecard b{display:block;line-height:1.1}
 .gauge{width:.8em;height:2.4em;border:.12em solid var(--salt);border-radius:.3em;display:flex;align-items:flex-end;overflow:hidden}.gauge i{width:100%;background:var(--water)}
-.tidecard p{display:none;position:absolute;top:calc(100% + .5em);left:0;width:20em;background:var(--ink);border-radius:.4em;padding:.7em .9em;z-index:9}.tidecard:hover,.tidecard:focus{opacity:1}.tidecard:hover p,.tidecard:focus p{display:block}
+.tidecard p{display:none;position:absolute;top:calc(100% + .5em);left:0;width:20em;background:var(--ink);border-radius:.4em;padding:.7em .9em;z-index:9}.tidecard:hover,.tidecard:focus{opacity:1}.tidecard:hover p,.tidecard:focus p{display:block}.tidecard p b{display:inline}
+.tidecard:not(.now){flex:none}
+/* Marée en cours : l'effet reste écrit toute la manche */
+.tidecard.now{display:grid;grid-template-columns:auto 1fr;column-gap:.7em;align-content:center;padding:.15em 1.1em .2em .5em;min-width:0;max-width:50em}
+.tidecard.now .gauge{grid-row:1/3;align-self:center}.tidecard.now>span:not(.gauge){display:flex;align-items:baseline;gap:.6em}
+.tidecard.now b{font:400 1.12em/1.1 var(--display)}.tidecard.now small{color:var(--water);font-weight:700}
+.tidecard.now p,.tidecard.now:hover p{display:block;position:static;width:auto;background:none;border:0;padding:0;line-height:1.2;font-weight:600;text-wrap:pretty}.tidecard.now p b{font:inherit;font-weight:800;color:var(--brass)}
+.tidecard.now:is(.landed,.acting){animation:landed .5s var(--out)}@keyframes landed{40%{filter:brightness(1.7)}}
+/* Annonce de début de manche : posée entre les deux colonnes, elle ne retient aucun clic */
+.tideband{position:absolute;left:14.5em;right:17em;top:50%;translate:0 -50%;width:fit-content;min-width:min(100%,34em);max-width:calc(100% - 31.5em);margin:0 auto;z-index:8;display:flex;gap:1.5em;align-items:center;padding:1.3em 2.6em 1.4em 2em;background:var(--ink);color:var(--salt);border-radius:.6em;pointer-events:none;transform-origin:0 0;animation:tidein .42s var(--out)}
+.tideband .gauge{flex:none;width:1.8em;height:5.6em}
+.tideband small{font-weight:700;font-size:1.05em;color:var(--water)}.tideband h2{font-size:2.7em;line-height:1.05;margin:.05em 0 .16em;color:#fff}
+.tideband p{font-size:1.4em;line-height:1.3;font-weight:600;text-wrap:balance}.tideband p b{color:var(--brass)}
+.tideband.slight{min-width:0;padding-block:.7em .8em}.tideband.slight h2{font-size:1.7em}.tideband.slight p{font-size:1.1em}.tideband.slight .gauge{width:1.2em;height:3.8em}
+.tideband.fold{animation:tidefold .42s cubic-bezier(.5,0,.8,.5) forwards}
+@keyframes tidein{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(1.6em)}to{clip-path:inset(0)}}
+@keyframes tidefold{60%{opacity:1}to{opacity:0;transform:translate(var(--fx,0),var(--fy,-20em)) scale(.35)}}
+/* Ce que la marée donnera à la créature de cette place */
+.wet{position:absolute;left:50%;bottom:-1.75em;translate:-50%;z-index:4;white-space:nowrap;pointer-events:none;background:var(--water);color:var(--ink);border:.14em solid var(--ink);border-radius:1em;padding:.08em .75em;font-weight:800;font-size:.76em}.lifted .wet{opacity:0}
+/* Raccourci clavier d'un bouton */
+.cap{display:inline-grid;place-items:center;min-width:1.55em;height:1.5em;padding:0 .35em;font:800 .72em/1 var(--body);color:var(--salt);background:var(--ink);border-radius:.3em}
+.end .cap{margin-left:.45em;vertical-align:.12em}.purse .end:has(.cap){font-size:1em}.purse .end:not(.alt):has(.cap){white-space:nowrap}
+@media (hover:none),(max-width:900px),(orientation:portrait){.cap{display:none}}
+/* Grande taille d'interface : les boutons de la criée passent avant leurs touches */
+.stallbar{container-type:inline-size}@container (max-width:51em){.cap{display:none}}
+/* Colonne de droite au repos : le prochain adversaire */
+.rival{background:var(--ink);color:var(--salt);border-radius:.5em;padding:.5em;display:grid;gap:.5em;animation:look .16s var(--out)}
+.rival h2{font:800 .92em/1.2 var(--body);color:#ff9d8a}
+.rival .foe{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.4em .6em;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;cursor:pointer;border-radius:.4em;min-width:0}
+.rival .avatar{width:2.6em;height:2.6em}.rival .nm{font:400 1.12em/1.1 var(--display)}.rival .nm small{font:700 .78em/1.3 var(--body);color:var(--water)}
+.rival .crew{grid-column:1/-1;font-size:.46em;display:flex;flex-wrap:wrap;justify-content:center;gap:1.5em .8em;padding:1.5em 0 .7em}.rival .foe+.foe .crew,.rival:has(.foe+.foe) .crew{font-size:.36em}
+@media(hover:hover){.rival .foe:hover .nm{color:var(--brass)}}
+/* Pouvoir du capitaine : son nom et son état se lisent sans le survoler */
+.captain{margin-bottom:.95em}.plaque{position:absolute;left:0;bottom:calc(100% + .35em);max-height:clamp(1.6em,(100vh - 46em)*99,4em);overflow:hidden;width:max-content;max-width:13em;background:var(--ink);color:var(--salt);border-radius:.4em;padding:.3em .7em .35em;line-height:1.2}.plaque b{display:block}.plaque small{color:var(--water);font-weight:700}.plaque .cap{margin-left:.45em;border:.1em solid var(--water)}.plaque.spent{color:#a9bdb4}
+.captain:is(:hover,:focus-within) .plaque{visibility:hidden}
 .clock{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);line-height:1.1}.clock b{font-weight:400}.clock span{font-size:1.25em;color:var(--brass);font-variant-numeric:tabular-nums}.hurry span{color:#ff8d78}
-.tools{flex:1;display:flex;justify-content:flex-end;gap:.5em;align-items:center}.tools .pill{color:var(--ink);font-size:1.1em}
+.tools{flex:none;display:flex;justify-content:flex-end;gap:.5em;align-items:center}.tools .pill{color:var(--ink);font-size:1.1em}
 
-.crewlist{list-style:none;padding:.7em .5em;display:flex;flex-direction:column;gap:.38em;overflow:visible;z-index:4}
+.crewlist{list-style:none;padding:.7em .5em;display:flex;flex-direction:column;gap:.38em;overflow:visible;z-index:4}.crewlist:has(.mate.open){z-index:6}
 .team{position:relative;background:var(--salt);border:.14em solid var(--ink);border-radius:.45em;padding:.2em .3em .5em 2.9em;min-height:3em}
 .team.mine{background:#f7e2a0}.team.foe{box-shadow:0 0 0 .2em var(--coral)}.team.out{background:#a7b6b1;color:#22393b}.team.out .avatar,.team.out .tr{filter:grayscale(1);opacity:.6}
 .hpn{position:absolute;left:.15em;top:50%;translate:0 -58%;width:2.1em;text-align:center;font:400 1.2em var(--display)}
@@ -216,7 +250,7 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
 .tip{display:none;position:absolute;bottom:calc(100% + .6em);left:0;width:17em;background:var(--ink);color:var(--salt);border-radius:.4em;padding:.7em .9em;z-index:9}.captain:hover .tip,.captain:focus-within .tip{display:block}
 .purse{display:flex;flex-direction:column;gap:.6em;align-items:stretch}.purse .big{font-size:1.08em;padding:.75em .5em}.coins{background:var(--ink);color:var(--salt);border-radius:.4em;padding:.25em .7em;display:flex;align-items:baseline;gap:.4em;flex-wrap:wrap;justify-content:center}.coins b{display:inline-block;animation:bump .36s var(--out);font:400 2em/1.1 var(--display);color:var(--brass)}.coins small{width:100%;text-align:center}
 .aiming{position:absolute;left:50%;top:31%;white-space:nowrap;animation:look .16s var(--out);translate:-50%;background:var(--ink);color:var(--salt);padding:.6em 1em;border-radius:.4em;font-weight:800;display:flex;gap:1em;align-items:center;z-index:8}.aiming .pill{color:var(--ink)}
-.coach{position:absolute;left:50%;bottom:11.4em;translate:-50%;background:#fff6d8;border:.16em solid var(--ink);border-radius:.5em;padding:.6em 1em;font-weight:700;max-width:38em;z-index:7;animation:pop .2s}
+.coach{position:absolute;left:50%;bottom:10.4em;translate:-50%;background:#fff6d8;border:.16em solid var(--ink);border-radius:.5em;padding:.6em 1em;font-weight:700;max-width:38em;z-index:7;animation:pop .2s}
 
 /* Éclats passagers au-dessus de la table */
 .fx{position:fixed;inset:0;z-index:58;pointer-events:none;overflow:hidden}.fx>*{position:absolute;width:0;height:0}
@@ -332,6 +366,14 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
  .board{font-size:min(1.26em,var(--fit,99em))}.shelf{font-size:min(1.16em,var(--fit,99em))}.fight{font-size:min(1.22em,var(--fit,99em))}
  .board:has(>.piece:nth-child(5 of .piece)),.shelf:has(.piece:nth-child(6 of .piece)),.fight:has(.actor:nth-child(6 of .actor)){--fit:calc((100vw - 31.5em)/48.8)}
  .board:has(>.piece:nth-child(6 of .piece)),.shelf:has(.piece:nth-child(7 of .piece)),.fight:has(.actor:nth-child(7 of .actor)){--fit:calc((100vw - 31.5em)/56.4)}
+ /* La main aussi : une rangée jusqu'à 6 cartes, deux au-delà. Le rang du bas, avec « Finir le tour », ne sort jamais de l'écran.
+    Colonnes, capitaine et bourse prennent 53,7em ; bandeau, criée et plateau 36,7em en hauteur ; deux rangées en font 17,5. */
+ .market{grid-template-rows:auto minmax(0,1fr) auto}
+ .rail .hand{font-size:clamp(.5em,var(--held,.94em),.94em)}
+ .hand:has(>.piece:nth-child(4 of .piece)){--held:calc((100vw - 53.7em)/29.6)}
+ .hand:has(>.piece:nth-child(5 of .piece)){--held:calc((100vw - 53.7em)/36.8)}
+ .hand:has(>.piece:nth-child(6 of .piece)){--held:calc((100vw - 53.7em)/44)}
+ .hand:has(>.piece:nth-child(7 of .piece)){--held:min((100vw - 53.7em)/36.8,(100vh - 36.7em)/17.5)}
 }
 /* Petits écrans : les équipages passent en bandeau, le détail en feuille */
 @media (max-width:900px),(orientation:portrait){
@@ -339,11 +381,15 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
  .table{grid-template:auto auto 1fr/1fr}.crewlist{flex-direction:row;overflow-x:auto;padding:.4em}.team{flex:0 0 7.6em;padding:.2em .3em .5em 2.5em}.team .nm,.tr{display:none}.bubble{left:auto;right:0;width:max-content;max-width:7.4em;white-space:normal;font-size:.85em;line-height:1.1;padding:.2em .4em;border-radius:.6em}.kin{left:auto;right:.2em;top:auto;bottom:-.45em;translate:none;flex-direction:row;font-size:.8em}.peek{display:none!important}
  .side{position:absolute;right:0;bottom:0;left:0;flex-direction:row;align-items:flex-end;padding:.5em;pointer-events:none;z-index:20;flex-wrap:wrap}.side>*{pointer-events:auto}.side .talk{display:none;width:100%;background:#cfe2d6;border:.16em solid var(--ink);border-radius:.5em;padding:.5em}.side.open .talk{display:flex}
  .detail{position:fixed;left:50%;translate:-50%;top:31%;flex:none;pointer-events:none!important}.detail .glosses{position:absolute;bottom:100%;left:50%;translate:-50%;width:21em;font-size:.9em;max-height:max(13em,30vh)}.paused{top:auto;bottom:4.5em}.side .acts{margin:0 auto 18.5em;background:var(--ink);padding:.5em;border-radius:.4em}
- .tidecard:not(.now){display:none}.zone{gap:.8em .7em;flex-wrap:wrap;min-height:8em}.board{font-size:1em}.fight{font-size:1em}.fight .row{gap:.6em;flex-wrap:wrap;align-content:center}
+ .tidecard:not(.now){display:none}.banner{flex-wrap:wrap;gap:.35em 1em;align-items:center}.banner .tides{order:9;flex:1 0 100%}.tidecard.now{flex:1;max-width:none}.clock{align-items:flex-start;margin-right:auto}
+ .tideband{left:.6em;right:.6em;top:46%;max-width:none;min-width:0;width:auto;padding:1em 1.2em 1.1em;gap:1em}.tideband h2{font-size:2em}.tideband p{font-size:1.2em}.tideband .gauge{width:1.5em;height:4.7em}
+ .rival,.plaque{display:none}.captain{margin-bottom:.6em}
+ .zone{gap:.8em .7em;flex-wrap:wrap;min-height:8em}.board{font-size:1em}.fight{font-size:1em}.fight .row{gap:.6em;flex-wrap:wrap;align-content:center}
  .rail{grid-template-columns:7em 1fr}.rail .hand{grid-column:1/-1;grid-row:1}.purse{flex-direction:row;justify-content:flex-end}.stallbar{flex-wrap:wrap}.room{grid-template-columns:1fr}.coach{bottom:20em;width:92%}
  .results .seen{display:none}.phead{flex-wrap:wrap}.phead h1{order:-1;width:100%}.dockside{top:56%}
 }
-@media (prefers-reduced-motion:reduce){.swell,.harbor .tide{animation:none}button,button::after,.token,.sheet,.card,.piece,.coins b,.stars i{transition:none!important;animation:none!important}}
+.reduced :is(.tideband,.rival,.tidecard.now){animation:none!important}
+@media (prefers-reduced-motion:reduce){.tideband,.rival,.tidecard.now{animation:none!important}.swell,.harbor .tide{animation:none}button,button::after,.token,.sheet,.card,.piece,.coins b,.stars i{transition:none!important;animation:none!important}}
 
 /* Décors importés : la mer devient un voile, la ligne de marée reste nette */
 .painted .sea{background:none}.painted .sea::after{background:var(--deep);opacity:.42}.painted .sea path:first-child{fill:var(--deep);opacity:.42}.painted .sea path+path{stroke-width:9}
@@ -410,8 +456,10 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
  .note{background:none;border:1em solid transparent;border-radius:0;padding:.3em .4em;border-image:url(cadres/ui_panneau_papier.webp) 84 fill/1.7em}
  .mode{background:none;color:var(--ink);font-weight:600;border:1.2em solid transparent;border-radius:0;padding:1.3em 1.7em 1.2em;border-image:url(cadres/ui_panneau_bois.webp) 120 fill/2.5em}
  .mode[aria-checked=true]{outline:.24em solid var(--brass);outline-offset:-.3em;border-radius:1.1em;filter:brightness(1.14) saturate(1.3)}
- .tip,.tidecard p,.glosses,.verdict,.herobox>.why{background:none;border:.7em solid transparent;border-radius:0;padding:.2em .4em .35em;border-image:url(cadres/ui_panneau_ardoise.webp) 90 fill/1.25em}
+ .tip,.tidecard:not(.now) p,.rival,.tideband,.glosses,.verdict,.herobox>.why{background:none;border:.7em solid transparent;border-radius:0;padding:.2em .4em .35em;border-image:url(cadres/ui_panneau_ardoise.webp) 90 fill/1.25em}
  .verdict{padding:.4em 1.4em}
+ .tideband{border-width:1em;border-image-width:1.6em;padding:.8em 2em .95em 1.4em}.tideband.slight{padding-block:.2em .3em}
+ .rival{padding:.15em .15em .3em}
  :is(.pick,.results,.outmsg)>h1,.discover h1{background:none;color:var(--salt);border:solid transparent;border-width:0 1.3em;border-radius:0;padding:.32em .5em .38em;border-image:url(cadres/ui_bandeau.webp) 0 110 fill/0 1.31em}
  .results>h1.won{color:var(--brass)}
  .phead,.banner{background:var(--ink) url(cadres/ui_barre_haut.webp) 0 0/auto 100% repeat-x}
@@ -472,7 +520,8 @@ input[type=checkbox]{width:1.25em;height:1.25em;accent-color:var(--deep)}input[t
  .stars i.on{background-image:url(cadres/ui_niveau_plein.webp)}
  /* Marée : l'eau monte le long du pieu ; sablier devant le temps restant */
  .gauge{width:.95em;height:3em;border:0;border-radius:0;overflow:visible;background:url(cadres/ui_maree.webp) center/100% 100% no-repeat}
- .gauge i{width:56%;margin:0 auto .5em;background:var(--water);opacity:.82;border-radius:.1em;box-shadow:0 -.1em 0 var(--salt)}
+ .tideband .gauge{width:1.95em;height:7em}.tideband.slight .gauge{width:1.25em;height:4.4em}
+ .gauge i{width:56%;margin:0 auto 50%;max-height:80%;background:var(--water);opacity:.82;border-radius:.1em;box-shadow:0 -.1em 0 var(--salt)}
  .clock span::before{content:"";display:inline-block;width:.74em;height:1em;margin-right:.3em;vertical-align:-.12em;background:url(cadres/ui_sablier.webp) center/contain no-repeat}
  /* Réglages : anneau d'amarrage pour les cases, barre à roue sur un bout de cordage pour les curseurs */
  & input[type=checkbox]{-webkit-appearance:none;appearance:none;width:1.7em;height:1.7em;flex:none;border:0;background:url(cadres/ui_case_vide.webp) center/contain no-repeat;cursor:pointer;filter:grayscale(.75) brightness(.92);transition:scale .2s var(--spring)}
